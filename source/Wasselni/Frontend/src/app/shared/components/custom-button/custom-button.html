@@ -1,0 +1,11 @@
+<button
+  [type]="type"
+  [disabled]="disabled || loading"
+  (click)="onClick($event)"
+  [class]="'custom-button ' + variant"
+  [class.full-width]="fullWidth"
+  [class.loading]="loading"
+>
+  <span *ngIf="loading" class="spinner"></span>
+  <span [class.button-text-loading]="loading">{{ text }}</span>
+</button>

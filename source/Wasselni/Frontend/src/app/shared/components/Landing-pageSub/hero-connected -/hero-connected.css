@@ -1,0 +1,218 @@
+.connected-hero {
+  height: 55vh;
+}
+
+@media (min-width: 640px) {
+  .connected-hero {
+    height: 45vh;
+  }
+}
+
+/* Ken Burns animation */
+@keyframes kenburns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 20s ease-out infinite;
+}
+
+/* Transparent Search Bar Styles */
+.search-bar-container-transparent {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.search-bar-transparent {
+  display: flex;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  align-items: center;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.search-bar-transparent:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+.flex-field-transparent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.flex-field-transparent:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.flex-field-transparent:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.field-icon-transparent {
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.input-wrapper-transparent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-label-transparent {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.input-wrapper-transparent input,
+.input-wrapper-transparent select {
+  width: 100%;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  outline: none;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.input-wrapper-transparent input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+.input-wrapper-transparent input:focus,
+.input-wrapper-transparent select:focus {
+  outline: none;
+}
+
+.input-wrapper-transparent select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  padding-right: 24px;
+}
+
+.separator-transparent {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.search-button-transparent {
+  background: linear-gradient(135deg, #0078d4 0%, #004b94 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 28px;
+  height: 48px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 120, 212, 0.4);
+  flex-shrink: 0;
+}
+
+.search-button-transparent svg {
+  width: 18px;
+  height: 18px;
+}
+
+.search-button-transparent:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 120, 212, 0.5);
+  background: linear-gradient(135deg, #0062b6 0%, #00397a 100%);
+}
+
+.search-button-transparent:active {
+  transform: translateY(0);
+}
+
+.search-button-transparent:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Input type date styling for transparent */
+.input-wrapper-transparent input[type="date"] {
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.input-wrapper-transparent input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(100%);
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .search-bar-transparent {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .flex-field-transparent {
+    flex: 1 1 45%;
+  }
+  
+  .separator-transparent {
+    display: none;
+  }
+  
+  .search-button-transparent {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .search-bar-transparent {
+    padding: 12px;
+  }
+  
+  .flex-field-transparent {
+    flex: 1 1 100%;
+    padding: 12px;
+  }
+  
+  .input-wrapper-transparent input,
+  .input-wrapper-transparent select {
+    font-size: 14px;
+  }
+}

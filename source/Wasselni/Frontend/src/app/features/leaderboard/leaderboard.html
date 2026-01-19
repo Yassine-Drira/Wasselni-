@@ -1,0 +1,98 @@
+<app-navbar></app-navbar>
+<div class="leaderboard-page">
+  <!-- Header -->
+  <div class="leaderboard-header">
+    <h1 class="page-title">Leaderboard</h1>
+    <p class="page-subtitle">Compete with other users and earn rewards</p>
+  </div>
+
+  <!-- Current Rank Card -->
+  <div class="rank-card">
+    <div class="rank-content">
+      <div class="rank-info">
+        <p class="rank-label">Your Current Rank</p>
+        <div class="rank-stats">
+          <h2 class="rank-number">#{{ currentUserRank }}</h2>
+          <div class="points-info">
+            <p class="points-value">{{ currentUserPoints }} points</p>
+            <p class="level-badge">Level {{ currentUserLevel }}</p>
+          </div>
+        </div>
+        <div class="progress-section">
+          <p class="milestone-text">Next milestone: {{ nextMilestone }} points {{ currentUserPoints }}/{{ nextMilestone }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="progressPercentage"></div>
+          </div>
+        </div>
+      </div>
+      <div class="rank-trophy">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="leaderboard-tabs">
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'drivers'"
+      (click)="switchTab('drivers')"
+    >
+      <i class="fa-solid fa-car"></i>
+      <span>Top Drivers</span>
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'passengers'"
+      (click)="switchTab('passengers')"
+    >
+      <i class="fa-solid fa-users"></i>
+      <span>Top Passengers</span>
+    </button>
+  </div>
+
+  <!-- Leaderboard Content -->
+  <div class="leaderboard-content">
+    <div class="section-header">
+      <h3 class="section-title">
+        {{ activeTab === 'drivers' ? 'Top Drivers This Month' : 'Top Passengers This Month' }}
+      </h3>
+      <p class="section-subtitle">Based on completed rides, ratings, and user feedback</p>
+    </div>
+
+    <!-- Leaderboard List -->
+    <div class="leaderboard-list">
+      <div 
+        *ngFor="let user of currentLeaderboard" 
+        class="leaderboard-item"
+        [class.top-three]="user.rank <= 3"
+      >
+        <div class="rank-badge" [class.medal]="user.rank <= 3">
+          {{ getMedalIcon(user.rank) }}
+        </div>
+
+        <div class="user-avatar">
+          <img [src]="user.avatar" [alt]="user.name" />
+        </div>
+
+        <div class="user-info">
+          <h4 class="user-name">{{ user.name }}</h4>
+          <div class="user-stats">
+            <span class="stat-item">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              {{ user.points }} pts
+            </span>
+            <span class="stat-item">
+              <i class="fa-solid fa-star"></i>
+              {{ user.rating }}
+            </span>
+            <span class="stat-item">
+              <i class="fa-solid fa-road"></i>
+              {{ user.totalRides }} rides
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

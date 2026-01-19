@@ -1,0 +1,141 @@
+<!-- user-management/user-management.component.html -->
+<div class="user-management">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>User Management</h1>
+      <p class="subtitle">Manage users, verifications, and account status</p>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-container">
+    <button 
+      class="tab" 
+      [class.active]="activeTab === 'all'"
+      (click)="activeTab = 'all'">
+      All Users
+    </button>
+    <button 
+      class="tab" 
+      [class.active]="activeTab === 'pending'"
+      (click)="activeTab = 'pending'">
+      Pending Verifications
+      <span class="tab-badge">{{ pendingCount }}</span>
+    </button>
+  </div>
+
+  <!-- Content Card -->
+  <div class="content-card">
+    <!-- Card Header -->
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">All Users</h3>
+        <p class="card-subtitle">View and manage all platform users</p>
+      </div>
+      <select class="status-filter" (change)="selectedStatus = $any($event.target).value">
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="pending">Pending</option>
+        <option value="suspended">Suspended</option>
+      </select>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Search users by name or email..."
+        (input)="onSearch($event)">
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-container">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Status</th>
+            <th>Verification</th>
+            <th>Rides</th>
+            <th>Rating</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of filteredUsers; track user.id) {
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">{{ user.avatar }}</div>
+                  <div class="user-info">
+                    <div class="user-name">{{ user.name }}</div>
+                    <div class="user-email">{{ user.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" [class]="'status-' + user.status">
+                  {{ user.status }}
+                </span>
+              </td>
+              <td>
+                <div class="verification-icons">
+                  @if (user.verification) {
+                    <svg class="icon-verified" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  } @else {
+                    <svg class="icon-pending" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                  }
+                </div>
+              </td>
+              <td>{{ user.rides }}</td>
+              <td>{{ user.rating > 0 ? user.rating : 'N/A' }}</td>
+              <td>
+                <div class="joined-cell">
+                  <div class="joined-date">{{ user.joined | date: 'MMM d, yyyy' }}</div>
+                  <div class="active-time">{{ user.activeTime }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button class="action-btn btn-view" (click)="viewUser(user)">
+                    View
+                  </button>
+                  @if (user.status === 'active' || user.status === 'pending') {
+                    <button class="action-btn btn-suspend" (click)="suspendUser(user)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                      </svg>
+                      Suspend
+                    </button>
+                  }
+                  @if (user.status === 'suspended') {
+                    <button class="action-btn btn-activate" (click)="activateUser(user)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                      </svg>
+                      Activate
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

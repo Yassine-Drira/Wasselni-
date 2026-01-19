@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+section img {
+  object-fit: contain;
+}
+
+/* Optional: Add subtle hover effect to button */
+button:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}

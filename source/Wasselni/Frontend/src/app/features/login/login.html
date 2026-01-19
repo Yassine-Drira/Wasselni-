@@ -1,0 +1,80 @@
+<div class="login-page">
+  <!-- Animated background with blur -->
+  <div class="background-slider">
+    <div 
+      *ngFor="let bg of backgroundImages; let i = index"
+      class="bg-slide"
+      [class.active]="i === currentBgIndex"
+      [style.background-image]="'url(' + bg + ')'"
+    ></div>
+  </div>
+  
+  <div class="overlay"></div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <!-- Brand Section with animated icon -->
+      <div class="brand">
+          <div class="brand-icon-wrapper">
+          <img src="assets/icons/logo.png" alt="Wasselni Logo" class="brand-icon" width="72" height="72" loading="eager"
+            onerror="this.onerror=null;this.src='assets/icons/logo.png'" style="display:block;" />
+        </div>
+        <h1 class="brand-name">Wasselni</h1>
+      </div>
+
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <h2 class="welcome-title">Welcome Back</h2>
+        <p class="welcome-subtitle">Sign in to continue your journey</p>
+      </div>
+
+      <!-- Login Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <app-custom-input
+          label="Email"
+          type="email"
+          placeholder="your@email.com"
+          icon="fa-solid fa-envelope"
+          formControlName="email"
+        ></app-custom-input>
+
+
+        <app-custom-input
+          label="Password"
+          type="password"
+          placeholder="••••••••"
+          icon="fa-solid fa-lock"
+          formControlName="password"
+        ></app-custom-input>
+
+        <div class="remember-forgot">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" [routerLink]="['/forgot-password']" >Forgot password?</a>
+        </div>
+
+        <app-custom-button
+          text="Sign In"
+          type="submit"
+          variant="primary"
+          [fullWidth]="true"
+          [loading]="isLoading"
+          [disabled]="loginForm.invalid"
+        ></app-custom-button>
+
+        <div class="signup-link">
+          Don't have an account? <a [routerLink]="['/signup']">Sign up</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Terms Footer -->
+    <p class="terms-footer">
+      By signing in, you agree to our 
+      <a href="#">Terms of Service</a> and 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+</div>

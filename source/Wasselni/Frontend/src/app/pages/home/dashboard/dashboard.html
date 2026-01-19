@@ -1,0 +1,121 @@
+<app-navbar></app-navbar>
+<!-- dashboard.component.html -->
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1 class="welcome-title">Welcome back, {{ userName }}!</h1>
+    <p class="subtitle">Here's what's happening with your rides today</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <app-stat-card 
+      [title]="'Rides Taken'" 
+      [value]="stats.ridesTaken" 
+      [icon]="'car'"
+      [iconColor]="'#60a5fa'">
+    </app-stat-card>
+    
+    <app-stat-card 
+      [title]="'Rides Offered'" 
+      [value]="stats.ridesOffered" 
+      [icon]="'users'"
+      [iconColor]="'#4ade80'">
+    </app-stat-card>
+    
+    <app-stat-card 
+      [title]="'Total Saved'" 
+      [value]="stats.totalSaved + ' TND'" 
+      [icon]="'dollar'"
+      [iconColor]="'#a78bfa'">
+    </app-stat-card>
+    
+    <app-stat-card 
+      [title]="'Rating'" 
+      [value]="stats.rating" 
+      [icon]="'star'"
+      [iconColor]="'#fbbf24'">
+    </app-stat-card>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="card quick-actions">
+    <h3 class="card-title">Quick Actions</h3>
+    <p class="card-subtitle">Common tasks to get you started</p>
+    
+    <div class="actions-grid">
+      <button class="action-btn secondary" (click)="findRide()">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
+        Find a Ride
+      </button>
+      
+      <button class="action-btn primary" (click)="offerRide()">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </span>
+        Offer a Ride
+      </button>
+      
+      <button class="action-btn secondary" (click)="viewMessages()">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        View Messages
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Upcoming Rides -->
+    <div class="card upcoming-rides">
+      <h3 class="card-title">Upcoming Rides</h3>
+      <p class="card-subtitle">Your scheduled trips</p>
+      
+      <div class="rides-list">
+        <app-ride-card 
+          *ngFor="let ride of upcomingRides" 
+          [ride]="ride">
+        </app-ride-card>
+      </div>
+      
+      <button class="view-all-btn" (click)="viewAllRides()">
+        View all rides →
+      </button>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+      <!-- Level Progress -->
+      <app-level-progress 
+        [level]="levelProgress.level"
+        [title]="levelProgress.title"
+        [currentXP]="levelProgress.currentXP"
+        [targetXP]="levelProgress.targetXP"
+        [nextReward]="levelProgress.nextReward">
+      </app-level-progress>
+
+      <!-- Recent Activity -->
+      <app-recent-activity 
+        [activities]="recentActivities">
+      </app-recent-activity>
+    </div>
+  </div>
+
+  <!-- Weekly Goals -->
+  <app-weekly-goals 
+    [goals]="weeklyGoals">
+  </app-weekly-goals>
+  
+</div>
+<app-footer></app-footer>

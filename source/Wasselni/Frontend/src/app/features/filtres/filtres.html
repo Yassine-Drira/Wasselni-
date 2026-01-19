@@ -1,0 +1,160 @@
+<div class="filters-container">
+  <!-- Header -->
+  <div class="filters-header">
+    <h2 class="filters-title">Filters</h2>
+    <button class="filters-reset" (click)="resetFilters()">Reset all</button>
+  </div>
+
+  <!-- Budget Range -->
+  <div class="filter-group">
+    <label class="filter-label">Budget</label>
+    <div class="filter-range">
+      <input 
+        type="range" 
+        class="range-input" 
+        min="0" 
+        max="100" 
+        [(ngModel)]="budget.min"
+        (change)="onFilterChange()"
+      />
+      <input 
+        type="range" 
+        class="range-input" 
+        min="0" 
+        max="100" 
+        [(ngModel)]="budget.max"
+        (change)="onFilterChange()"
+      />
+      <div class="range-values">
+        <span>{{ budget.min }} TND</span>
+        <span>{{ budget.max }} TND</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Departure Time -->
+  <div class="filter-group">
+    <label class="filter-label">Departure Time</label>
+    <select class="filter-select" [(ngModel)]="departureTime" (change)="onFilterChange()">
+      <option value="">All times</option>
+      <option value="morning">Morning (5:00 - 12:00)</option>
+      <option value="afternoon">Afternoon (12:00 - 18:00)</option>
+      <option value="evening">Evening (18:00 - 23:59)</option>
+      <option value="night">Night (0:00 - 5:00)</option>
+    </select>
+  </div>
+
+  <!-- Preferences -->
+  <div class="filter-group">
+    <label class="filter-label">Preferences</label>
+    
+    <label class="filter-checkbox">
+      <input 
+        type="checkbox" 
+        [(ngModel)]="preferences.noSmoking"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">No smoking</span>
+    </label>
+
+    <label class="filter-checkbox">
+      <input 
+        type="checkbox" 
+        [(ngModel)]="preferences.ac"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">Air conditioning</span>
+    </label>
+
+    <label class="filter-checkbox">
+      <input 
+        type="checkbox" 
+        [(ngModel)]="preferences.music"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">Music allowed</span>
+    </label>
+
+    <label class="filter-checkbox">
+      <input 
+        type="checkbox" 
+        [(ngModel)]="preferences.pets"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">Pets allowed</span>
+    </label>
+
+    <label class="filter-checkbox">
+      <input 
+        type="checkbox" 
+        [(ngModel)]="preferences.luggage"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">Extra luggage</span>
+    </label>
+  </div>
+
+  <!-- Driver Rating -->
+  <div class="filter-group">
+    <label class="filter-label">Driver Rating</label>
+    
+    <label class="filter-radio">
+      <input 
+        type="radio" 
+        name="rating" 
+        value="all"
+        [(ngModel)]="minRating"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">All ratings</span>
+    </label>
+
+    <label class="filter-radio">
+      <input 
+        type="radio" 
+        name="rating" 
+        value="3"
+        [(ngModel)]="minRating"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">⭐ 3.0 and up</span>
+    </label>
+
+    <label class="filter-radio">
+      <input 
+        type="radio" 
+        name="rating" 
+        value="4"
+        [(ngModel)]="minRating"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">⭐ 4.0 and up</span>
+    </label>
+
+    <label class="filter-radio">
+      <input 
+        type="radio" 
+        name="rating" 
+        value="4.5"
+        [(ngModel)]="minRating"
+        (change)="onFilterChange()"
+      />
+      <span class="filter-text">⭐ 4.5 and up</span>
+    </label>
+  </div>
+
+  <!-- Car Type -->
+  <div class="filter-group">
+    <label class="filter-label">Car Type</label>
+    <select class="filter-select" [(ngModel)]="carType" (change)="onFilterChange()">
+      <option value="">All cars</option>
+      <option value="sedan">Sedan</option>
+      <option value="suv">SUV</option>
+      <option value="van">Van</option>
+      <option value="luxury">Luxury</option>
+    </select>
+  </div>
+
+  <!-- Apply Button -->
+  <button class="filter-apply" (click)="applyFilters()">Apply Filters</button>
+</div>

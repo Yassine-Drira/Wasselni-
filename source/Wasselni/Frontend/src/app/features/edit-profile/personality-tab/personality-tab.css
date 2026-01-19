@@ -1,0 +1,239 @@
+.personality-section {
+  display: grid;
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.section-subtitle {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.preferences-group {
+  margin-bottom: 32px;
+}
+
+.preferences-group h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1a1a1a;
+}
+
+.options-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.personality-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.music-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.option-card {
+  padding: 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.option-card:hover {
+  border-color: #999;
+}
+
+.option-card.selected {
+  border-color: #007bff;
+  background: #f0f8ff;
+}
+
+.emoji {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.option-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.option-description {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.toggle-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.toggle-item:last-child {
+  border-bottom: none;
+}
+
+.toggle-label {
+  flex: 1;
+}
+
+.toggle-label strong {
+  display: block;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.toggle-label p {
+  color: #999;
+  font-size: 12px;
+  margin: 0;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+}
+
+.checkbox-input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 28px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.checkbox-input:checked + .slider {
+  background-color: #1a1a1a;
+}
+
+.checkbox-input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.match-score {
+  background: #f0f8ff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 24px;
+}
+
+.match-header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.match-icon {
+  font-size: 24px;
+}
+
+.match-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: #1a1a1a;
+}
+
+.match-header p {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.match-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.match-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #45a049);
+  transition: width 0.3s ease;
+}
+
+.match-percentage {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.save-btn {
+  padding: 12px 32px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.save-btn:hover {
+  background: #333;
+}
+
+
+.option-card.selected {
+  background-color: #0d6efd; /* light blue */
+  color: white;
+  border-color: #0d6efd;
+}
+
+.option-card.selected > * {
+    color : white;
+}

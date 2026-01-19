@@ -1,0 +1,65 @@
+<section class="relative overflow-hidden group">
+  <!-- Slides container -->
+  <div class="absolute inset-0">
+    <ng-container *ngFor="let slide of slides; let i = index">
+      <div
+  class="absolute inset-0 opacity-0 transition-opacity duration-[3000ms] ease-[cubic-bezier(0.4,0.0,0.2,1)] will-change-opacity scale-110 animate-kenburns bg-bottom sm:bg-center bg-cover"
+  [ngStyle]="{'background-image': 'url(' + slide + ')'}"
+  [class.opacity-100]="i === currentIndex"
+  [class.opacity-0]="i !== currentIndex"
+></div>
+
+    </ng-container>
+
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/60 sm:from-black/40 via-transparent to-black/60 sm:to-black/50"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-[85vh] landscape:h-[100vh] sm:h-[65vh] md:h-[70vh] lg:h-[75vh] flex items-center">
+    <div class="w-full text-center">
+      <div class="mx-auto max-w-3xl px-3 landscape:px-6 sm:px-6">
+        <div class="inline-flex items-center gap-1.5 landscape:gap-2 sm:gap-2 rounded-full bg-black/25 px-2.5 landscape:px-4 sm:px-3 py-1 text-[10px] landscape:text-xs sm:text-xs text-white ring-1 ring-white/20 backdrop-blur">
+          <span class="h-1 landscape:h-1.5 sm:h-1.5 w-1 landscape:w-1.5 sm:w-1.5 rounded-full bg-white/80"></span>
+          Tunisia's Leading Carpooling Platform
+        </div>
+
+        <h1 class="mt-4 sm:mt-6 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)]">
+          Travel smarter Cleaner Together
+        </h1>
+
+        <p class="mt-4 text-white/90 text-base sm:text-lg max-w-2xl mx-auto">
+          Find or offer rides across Tunisia with verified profiles, intelligent matching, and seamless in-app payments.
+        </p>
+
+        <div class="mt-4 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0">
+          <a href="#" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#0066FF]/90 via-[#00A3FF]/70 to-[#EAF2FF]/50 px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base text-white font-semibold shadow-md shadow-blue-500/10 hover:shadow-blue-400/20 transition duration-300 will-change-transform hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2">
+            Get Started
+            <svg class="ml-1.5 sm:ml-2 h-4 w-4 sm:h-5 sm:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 4.5 21 12l-7.5 7.5-1.415-1.415L17.172 12l-5.087-5.085L13.5 4.5Z"/></svg>
+          </a>
+
+          <a href="#features" class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-black/25 px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base text-white ring-1 ring-white/20 backdrop-blur hover:bg-slate-900/20 transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 scroll-smooth">
+            Learn more
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-3 sm:px-4 lg:px-8">
+    <div class="mt-6 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 -translate-y-8">
+      <div class="group rounded-2xl bg-black/30 ring-1 ring-white/10 p-4 sm:p-6 text-center backdrop-blur-xl hover:bg-black/25 transition shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)]">
+        <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">10k+</div>
+        <div class="mt-1 text-xs sm:text-sm text-white/90">Active users</div>
+      </div>
+
+      <div class="group rounded-2xl bg-black/30 ring-1 ring-white/10 p-4 sm:p-6 text-center backdrop-blur-xl hover:bg-black/25 transition shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)]">
+        <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">50k+</div>
+        <div class="mt-1 text-xs sm:text-sm text-white/90">Rides completed</div>
+      </div>
+
+      <div class="group rounded-2xl bg-black/30 ring-1 ring-white/10 p-4 sm:p-6 text-center backdrop-blur-xl hover:bg-black/25 transition shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)]">
+        <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">4.8⭐</div>
+        <div class="mt-1 text-xs sm:text-sm text-white/90">Average rating</div>
+      </div>
+    </div>
+  </div>
+</section>

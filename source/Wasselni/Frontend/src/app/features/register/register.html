@@ -1,0 +1,328 @@
+<div class="register-page">
+  <!-- Animated background -->
+  <div class="background-slider">
+    <div 
+      *ngFor="let bg of backgroundImages; let i = index"
+      class="bg-slide"
+      [class.active]="i === currentBgIndex"
+      [style.background-image]="'url(' + bg + ')'"
+    ></div>
+  </div>
+  
+  <div class="overlay"></div>
+
+  <div class="register-container">
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+      </div>
+      <p class="progress-text">Step {{ currentStep + 1 }} of {{ getTotalSteps() }}</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="errorMessage">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Main Card with folding animation -->
+    <div class="register-card" [class.animating-forward]="isAnimating && animationDirection === 'forward'" [class.animating-backward]="isAnimating && animationDirection === 'backward'">
+      
+      <!-- Step 0: Role Selection -->
+      <div class="step-content" *ngIf="currentStep === 0 && !isAnimating">
+        <div class="step-header">
+          <h2>Who are you?</h2>
+          <p>Choose your account type to get started</p>
+        </div>
+
+        <div class="role-selection">
+          <div class="role-card" (click)="selectRole('PASSENGER')">
+            <div class="role-icon">
+              <i class="fas fa-user"></i>
+            </div>
+            <h3>Passenger</h3>
+            <p>Looking for a ride</p>
+          </div>
+
+          <div class="role-card" (click)="selectRole('DRIVER')">
+            <div class="role-icon driver">
+              <i class="fas fa-car"></i>
+            </div>
+            <h3>Driver</h3>
+            <p>Offering rides</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Personal Information -->
+      <div class="step-content" *ngIf="currentStep === 1 && !isAnimating">
+        <div class="step-header">
+          <h2>Personal Information</h2>
+          <p>Let us know who you are</p>
+        </div>
+
+        <form [formGroup]="personalForm" class="form-content">
+          <app-custom-input
+            label="Full Name"
+            type="text"
+            placeholder="John Doe"
+            icon="fa-solid fa-user"
+            formControlName="fullname"
+          ></app-custom-input>
+
+          <app-custom-input
+            label="CIN (National ID)"
+            type="text"
+            placeholder="12345678"
+            icon="fa-solid fa-id-card"
+            formControlName="cin"
+          ></app-custom-input>
+        </form>
+
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="moveToPreviousStep()">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button class="btn-primary" (click)="moveToNextStep()">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Contact & Password -->
+      <div class="step-content" *ngIf="currentStep === 2 && !isAnimating">
+        <div class="step-header">
+          <h2>Contact & Security</h2>
+          <p>Set up your login credentials</p>
+        </div>
+
+        <form [formGroup]="contactForm" class="form-content">
+          <app-custom-input
+            label="Phone Number"
+            type="tel"
+            placeholder="+216 XXXXXXXX"
+            icon="fa-solid fa-phone"
+            formControlName="phone"
+          ></app-custom-input>
+
+          <app-custom-input
+            label="Email"
+            type="email"
+            placeholder="your@email.com"
+            icon="fa-solid fa-envelope"
+            formControlName="email"
+          ></app-custom-input>
+
+          <app-custom-input
+            label="Password"
+            type="password"
+            placeholder="••••••••"
+            icon="fa-solid fa-lock"
+            formControlName="password"
+          ></app-custom-input>
+
+          <app-custom-input
+            label="Confirm Password"
+            type="password"
+            placeholder="••••••••"
+            icon="fa-solid fa-lock"
+            formControlName="confirmPassword"
+          ></app-custom-input>
+        </form>
+
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="moveToPreviousStep()">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button class="btn-primary" (click)="moveToNextStep()">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Preferences (Mood & Music) -->
+      <div class="step-content" *ngIf="currentStep === 3 && !isAnimating">
+        <div class="step-header">
+          <h2>Ride Preferences</h2>
+          <p>Help us match you with compatible riders</p>
+        </div>
+
+        <form [formGroup]="preferencesForm" class="form-content">
+          <div class="preference-section">
+            <label class="preference-label">Conversation Style</label>
+            <div class="preference-options-two">
+              <div 
+                *ngFor="let mood of moodOptions"
+                class="preference-card" 
+                [class.selected]="preferencesForm.get('mood')?.value === mood.value"
+                (click)="selectPreference('mood', mood.value)"
+              >
+                <div class="preference-icon">
+                  <i class="fas" [ngClass]="mood.icon"></i>
+                </div>
+                <h4>{{ mood.label }}</h4>
+                <p>{{ mood.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="preference-section">
+            <label class="preference-label">Music Preference</label>
+            <div class="preference-options-two">
+              <div 
+                *ngFor="let music of musicOptions"
+                class="preference-card" 
+                [class.selected]="preferencesForm.get('music')?.value === music.value"
+                (click)="selectPreference('music', music.value)"
+              >
+                <div class="preference-icon">
+                  <i class="fas" [ngClass]="music.icon"></i>
+                </div>
+                <h4>{{ music.label }}</h4>
+                <p>{{ music.description }}</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="moveToPreviousStep()">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button class="btn-primary" (click)="moveToNextStep()">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Driver Bio OR Passenger Profile -->
+      <div class="step-content" *ngIf="currentStep === 4 && !isAnimating">
+        <!-- Driver bio form -->
+        <ng-container *ngIf="userRole === 'DRIVER'">
+          <div class="step-header">
+            <h2>About You</h2>
+            <p>Tell passengers about yourself</p>
+          </div>
+
+          <form [formGroup]="driverForm" class="form-content">
+            <div class="bio-input-wrapper">
+              <label for="bio" class="bio-label">
+                <i class="fas fa-pen"></i> Your Bio
+              </label>
+              <textarea
+                id="bio"
+                formControlName="bio"
+                placeholder="Tell passengers about your driving experience, what you enjoy about carpooling, your route preferences, etc. (minimum 20 characters)"
+                rows="6"
+                class="bio-textarea"
+                [class.invalid]="driverForm.get('bio')?.invalid && driverForm.get('bio')?.touched"
+              ></textarea>
+              <div class="char-count">
+                {{ driverForm.get('bio')?.value?.length || 0 }} characters
+              </div>
+            </div>
+          </form>
+
+          <div class="form-actions">
+            <button class="btn-secondary" (click)="moveToPreviousStep()">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="btn-primary" (click)="moveToNextStep()">
+              Next <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Passenger profile picture -->
+        <ng-container *ngIf="userRole === 'PASSENGER'">
+          <div class="step-header">
+            <h2>Profile Setup</h2>
+            <p>Add your profile picture</p>
+          </div>
+
+          <form [formGroup]="profileForm" class="form-content">
+            <div class="file-input-wrapper">
+              <label for="profile_picture" class="file-label">
+                <div class="file-icon">
+                  <i class="fas fa-image"></i>
+                </div>
+                <span>Upload Profile Picture</span>
+              </label>
+              <input
+                type="file"
+                id="profile_picture"
+                accept="image/*"
+                (change)="onFileSelected($event, 'profile_picture')"
+              />
+              <div class="preview" *ngIf="profileForm.get('profile_picture')?.value">
+                <img [src]="profileForm.get('profile_picture')?.value" alt="Preview" />
+              </div>
+            </div>
+          </form>
+
+          <div class="form-actions">
+            <button class="btn-secondary" (click)="moveToPreviousStep()">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <app-custom-button
+              text="Complete Registration"
+              type="submit"
+              variant="primary"
+              [fullWidth]="true"
+              [loading]="isLoading"
+              (click)="onSubmit()"
+            ></app-custom-button>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Step 5: Driver Profile Picture -->
+      <div class="step-content" *ngIf="currentStep === 5 && !isAnimating && userRole === 'DRIVER'">
+        <div class="step-header">
+          <h2>Profile Setup</h2>
+          <p>Add your profile picture</p>
+        </div>
+
+        <form [formGroup]="profileForm" class="form-content">
+          <div class="file-input-wrapper">
+            <label for="profile_picture" class="file-label">
+              <div class="file-icon">
+                <i class="fas fa-image"></i>
+              </div>
+              <span>Upload Profile Picture</span>
+            </label>
+            <input
+              type="file"
+              id="profile_picture"
+              accept="image/*"
+              (change)="onFileSelected($event, 'profile_picture')"
+            />
+            <div class="preview" *ngIf="profileForm.get('profile_picture')?.value">
+              <img [src]="profileForm.get('profile_picture')?.value" alt="Profile Preview" />
+            </div>
+          </div>
+        </form>
+
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="moveToPreviousStep()">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <app-custom-button
+            text="Complete Registration"
+            type="submit"
+            variant="primary"
+            [fullWidth]="true"
+            [loading]="isLoading"
+            (click)="onSubmit()"
+          ></app-custom-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign In Link -->
+    <p class="signin-link">
+      Already have an account? <a [routerLink]="['/login']">Sign in</a>
+    </p>
+  </div>
+</div>

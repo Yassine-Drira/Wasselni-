@@ -1,0 +1,137 @@
+
+<div class="personality-section">
+  <div class="card">
+    <h2>Personality Matching</h2>
+    <p class="section-subtitle">Help us match you with compatible ride partners</p>
+
+  <!-- Ride Personality -->
+<div class="options-grid personality-grid">
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedPersonality === 'chatty'}"
+    (click)="selectPersonality('chatty')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-microphone icon"></i>
+    </div>
+    <div class="option-label">Chatty</div>
+    <div class="option-description">Love to have conversations</div>
+  </button>
+
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedPersonality === 'quiet'}"
+    (click)="selectPersonality('quiet')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-volume-mute icon"></i>
+    </div>
+    <div class="option-label">Quiet</div>
+    <div class="option-description">Prefer peaceful rides</div>
+  </button>
+
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedPersonality === 'friendly'}"
+    (click)="selectPersonality('friendly')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-paw icon"></i>
+    </div>
+    <div class="option-label">Friendly</div>
+    <div class="option-description">Balanced and pleasant</div>
+  </button>
+</div>
+
+<!-- Music Preference -->
+<div class="options-grid music-grid">
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedMusic === 'no-music'}"
+    (click)="selectMusic('no-music')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-volume-mute icon"></i>
+    </div>
+    <div class="option-label">No Music</div>
+  </button>
+
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedMusic === 'quiet-music'}"
+    (click)="selectMusic('quiet-music')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-music icon"></i>
+    </div>
+    <div class="option-label">Quiet Music</div>
+  </button>
+
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedMusic === 'varied-genres'}"
+    (click)="selectMusic('varied-genres')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-music icon"></i>
+    </div>
+    <div class="option-label">Varied Genres</div>
+  </button>
+
+  <button
+    class="option-card"
+    [ngClass]="{'selected': selectedMusic === 'specific-genre'}"
+    (click)="selectMusic('specific-genre')"
+  >
+    <div class="icon-wrapper">
+      <i class="fa-solid fa-guitar icon"></i>
+    </div>
+    <div class="option-label">Specific Genre</div>
+  </button>
+</div>
+
+
+<!-- Smoking -->
+<div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded shadow-sm">
+  <div>
+    <strong>Smoking Allowed</strong>
+    <p class="text-muted mb-0 small">Allow smoking during rides</p>
+  </div>
+  <div class="form-check form-switch m-0">
+    <input class="form-check-input" type="checkbox" id="smokingAllowed" [(ngModel)]="smokingAllowed">
+  </div>
+</div>
+
+<!-- Pets -->
+<div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded shadow-sm">
+  <div>
+    <strong>Pets Allowed</strong>
+    <p class="text-muted mb-0 small">Comfortable with pets in the car</p>
+  </div>
+  <div class="form-check form-switch m-0">
+    <input class="form-check-input" type="checkbox" id="petsAllowed" [(ngModel)]="petsAllowed">
+  </div>
+</div>
+
+
+
+
+    <!-- Match Score -->
+    <div class="match-score">
+      <div class="match-header">
+        <span class="match-icon">⭐</span>
+        <div>
+          <h3>Personality Match Score</h3>
+          <p>Based on your preferences, we'll show you rides with compatible users.</p>
+        </div>
+      </div>
+
+      <div class="match-bar">
+        <div id="matchFill" class="match-fill" style="width: 0%;"></div>
+      </div>
+      <div id="matchPercentage" class="match-percentage">0%</div>
+    </div>
+
+    <button class="save-btn" onclick="savePreferences()">Save Preferences</button>
+  </div>
+</div>

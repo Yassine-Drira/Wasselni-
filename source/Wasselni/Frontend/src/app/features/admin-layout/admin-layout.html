@@ -1,0 +1,24 @@
+<div class="admin-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span>Wasselni Admin</span>
+    </div>
+
+    <nav class="nav-menu">
+      <a [class.active]="activeMenu === 'dashboard'" (click)="activeMenu = 'dashboard'" routerLink="Admindashboard" class="nav-item">
+        Dashboard
+      </a>
+
+      <a [class.active]="activeMenu === 'users'" (click)="activeMenu = 'users'" routerLink="user-management" class="nav-item">
+        User Management
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Render child pages here -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

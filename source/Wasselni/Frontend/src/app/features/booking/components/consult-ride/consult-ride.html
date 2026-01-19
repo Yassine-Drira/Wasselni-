@@ -1,0 +1,252 @@
+@if (ride) {
+<div class="page-wrapper">
+  <!-- HERO SECTION -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <button class="back-button" type="button" (click)="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+          <line x1="9" y1="12" x2="21" y2="12"></line>
+        </svg>
+        Back to find ride
+      </button>
+      <h1 class="page-title">
+        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        Ride Details
+      </h1>
+      <p class="page-subtitle">{{ formatDate(ride.date) }}</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-container">
+    <div class="content-grid">
+      <!-- MAIN CONTENT -->
+      <div class="main-column">
+        <div class="form-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Journey
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="itinerary">
+              <div class="itinerary-row">
+                <div class="dot dot-filled"></div>
+                <div class="itinerary-content">
+                  <p class="itinerary-time">{{ formatTime(ride.departureTime || '') }}</p>
+                  <p class="itinerary-place">{{ ride.departureCity }}</p>
+                  <p class="itinerary-detail">{{ ride.departureAddress }}</p>
+                </div>
+              </div>
+              <div class="itinerary-line"></div>
+              <div class="itinerary-row">
+                <div class="dot dot-empty"></div>
+                <div class="itinerary-content">
+                  <p class="itinerary-time">{{ formatTime(ride.arrivalTime || '') }}</p>
+                  <p class="itinerary-place">{{ ride.arrivalCity }}</p>
+                  <p class="itinerary-detail">{{ ride.arrivalAddress }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3 class="section-title">Driver</h3>
+              <div class="driver-info">
+                <div class="driver-avatar">
+                  @if (ride.driver.photo) {
+                    <img [src]="ride.driver.photo" [alt]="ride.driver.name">
+                  } @else {
+                    <div class="avatar-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    </div>
+                  }
+                </div>
+                <div class="driver-details">
+                  <p class="driver-name">{{ ride.driver.name }}</p>
+                  <p class="driver-meta">{{ formatRating(ride.driver.rating) }} ★ • {{ ride.driver.ridesCount }} trips</p>
+                  @if (ride.driver.verified) {
+                    <span class="verified-badge">Verified</span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3 class="section-title">Ride Features</h3>
+              <div class="features-list">
+                @if (ride.features?.noSmoking) {
+                  <div class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="2" y1="2" x2="22" y2="22"></line>
+                    <path d="M12 12a3 3 0 003-3V5"></path>
+                  </svg>
+                    <span>No smoking</span>
+                  </div>
+                }
+                <div class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 010 7.75"></path>
+                  </svg>
+                  <span>Max {{ ride.maxPassengers }} passengers</span>
+                </div>
+                <div class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 16l2-4 4 4 6-6 6 4"></path>
+                    <path d="M3 20h18"></path>
+                  </svg>
+                  <span>{{ ride.car?.model }}</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="contact-btn" (click)="sendMessageToDriver(this.ride.driver.id)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path>
+              </svg>
+              Contact Driver
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar-column">
+        <div class="form-card sticky-card">
+          
+          <!-- Driver viewing their own ride: Show management UI -->
+          @if (isOwnRide) {
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Your Ride
+              </h2>
+            </div>
+            <div class="card-body">
+              <div class="section">
+                <p style="color: #6b7280; margin-bottom: 16px;">You are the driver of this ride.</p>
+                <button class="primary-btn" (click)="viewBookings()">
+                  <svg style="width: 20px; height: 20px; margin-right: 8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  View Booking Requests
+                </button>
+              </div>
+            </div>
+          } @else {
+            <!-- Passenger viewing ride: Show booking UI -->
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Book this ride
+              </h2>
+            </div>
+            <div class="card-body">
+              <div class="section">
+                <h3 class="section-title">Passengers</h3>
+                <div class="seats-grid">
+                  @for (i of [1,2,3,4]; track i) {
+                    <button
+                      type="button"
+                    (click)="passengerCount = i"
+                      [class.active]="passengerCount === i"
+                      class="seat-btn">
+                      {{ i }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="section price-section">
+                <div class="price-row">
+                  <span>Price per seat</span>
+                  <span class="price-value">{{ ride.price }} TND</span>
+                </div>
+                <div class="price-row">
+                  <span>Passengers</span>
+                  <span class="price-value">{{ passengerCount }}</span>
+                </div>
+                <div class="price-total">
+                  <span>Total</span>
+                  <span class="total-amount">{{ ride.price * passengerCount | number:'1.2-2' }} TND</span>
+                </div>
+              </div>
+
+              <!-- Booking Status Section (only for passengers, not for drivers viewing own ride) -->
+              <div class="booking-status-wrapper">
+                <!-- Confirmed Status -->
+                @if (bookingStatus === 'confirmed') {
+                  <div class="status-banner confirmed">
+                  <svg class="status-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div>
+                    <div class="status-title">Booking Confirmed!</div>
+                    <div class="status-text">Driver approved your request</div>
+                  </div>
+                  </div>
+                  <button class="primary-btn" (click)="proceedToPayment()">
+                  <svg style="width: 20px; height: 20px; margin-right: 8px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                  Proceed to Payment
+                  </button>
+                }
+
+                <!-- Denied Status -->
+                @if (bookingStatus === 'denied') {
+                  <div class="status-banner denied">
+                  <svg class="status-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                  </svg>
+                  <div>
+                    <div class="status-title">Booking Denied</div>
+                    <div class="status-text">{{ denialReason || 'Driver declined your request' }}</div>
+                  </div>
+                  </div>
+                }
+
+                <!-- Book Now Button -->
+                @if (bookingStatus === 'none' || bookingStatus === 'denied') {
+                  <button class="primary-btn" (click)="onReserve()">
+                    Book Now
+                  </button>
+                }
+              </div>
+            </div>
+          }
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

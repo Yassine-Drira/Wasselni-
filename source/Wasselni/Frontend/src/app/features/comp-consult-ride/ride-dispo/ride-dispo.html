@@ -1,0 +1,12 @@
+<div class="container">
+  <div class="header">
+    <h1>Today <span class="route"></span></h1>
+    <p class="count">{{ rides.length }} rides available</p>
+  </div>
+
+  <div class="rides-list">
+    @for (ride of rides; track ride.id) {
+      <app-ride [ride]="ride"></app-ride>
+    }
+  </div>
+</div>

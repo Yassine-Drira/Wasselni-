@@ -1,0 +1,157 @@
+/* Page background */
+body {
+  background: #f3f6fa;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container - Flexbox for two columns */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  align-items: stretch; /* equal height */
+}
+
+/* Columns */
+.column {
+  flex: 1;            /* equal width */
+  min-width: 320px;   /* responsive */
+  display: flex;      /* child will stretch */
+}
+
+/* Card-style containers */
+.payment-container,
+.summary-container {
+  flex: 1;                 /* fill column height */
+  display: flex;
+  flex-direction: column;
+  /*justify-content: center;*/
+  background: #fff;
+  padding: 30px 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease-in-out;
+}
+.summary-container p {
+  margin: 8px 0;           /* spacing between lines */
+  font-size: 1rem;
+  color: #555;
+  text-align: center;      /* center text horizontally */
+}
+/* Titles */
+.payment-container h2,
+.summary-container h2 {
+  margin-bottom: 25px;
+  text-align: center;
+  color: #1a1a1a;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+/* Labels */
+label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1.5px solid #d5dbe2;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+input:focus {
+  border-color: #4b8df8;
+  outline: none;
+  box-shadow: 0 0 8px rgba(75, 141, 248, 0.4);
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 14px;
+  background: #4b8df8;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  margin-top: auto; /* stick to bottom */
+}
+
+button:hover {
+  background: #3c7ae0;
+}
+
+button:disabled {
+  background: #9bbbdf;
+  cursor: not-allowed;
+}
+
+/* Paragraph spacing */
+.summary-container p {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payment-methods {
+  display: flex;
+  gap: 40px; /* spacing between radio buttons */
+  margin-bottom: 18px;
+}
+.radio-label{
+    display:flex; /*align radio and value in one line*/
+    align-items:center;
+    font-size:0.95rem;
+    color: #333;
+    cursor:pointer;
+
+}
+.payment-methods label {
+  display: block;
+  /*align-items: center;*/
+  font-size: 0.95rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.payment-methods input[type="radio"] {
+  margin-right: 8px; /* space between radio and text */
+  accent-color: #4b8df8; /* modern colored radio */
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsive - stack on small screens */
+@media (max-width: 700px) {
+  .container {
+    flex-direction: column;
+  }
+}

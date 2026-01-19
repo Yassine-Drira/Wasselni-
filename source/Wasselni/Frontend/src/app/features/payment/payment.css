@@ -1,0 +1,7 @@
+button { transition: 0.15s; } button:hover { opacity: 0.9; }
+.card-shadow {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  background-color: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}

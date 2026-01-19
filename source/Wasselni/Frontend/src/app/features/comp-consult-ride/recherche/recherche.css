@@ -1,0 +1,221 @@
+.connected-hero-baguette {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+}
+
+.search-bar-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.search-bar {
+  display: flex;
+  gap: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  align-items: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #e5e7eb;
+}
+
+.search-bar:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.flex-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.flex-field:hover {
+  background: #f8fafc;
+}
+
+.flex-field:focus-within {
+  background: #f0f4f8;
+}
+
+.field-icon {
+  width: 20px;
+  height: 20px;
+  color: #0078d4;
+  flex-shrink: 0;
+}
+
+.input-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0c2d6b;
+  outline: none;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.input-wrapper input::placeholder {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+  outline: none;
+}
+
+.input-wrapper select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230078d4' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  padding-right: 24px;
+}
+
+.separator {
+  width: 1px;
+  height: 36px;
+  background: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.search-button {
+  background: linear-gradient(135deg, #0078d4 0%, #004b94 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 28px;
+  height: 48px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 120, 212, 0.2);
+  flex-shrink: 0;
+}
+
+.search-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.search-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 120, 212, 0.3);
+  background: linear-gradient(135deg, #0062b6 0%, #00397a 100%);
+}
+
+.search-button:active {
+  transform: translateY(0);
+}
+
+/* Input type date styling */
+input[type="date"] {
+  color: #0c2d6b;
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+/* Input type date styling */
+input[type="date"] {
+  color: #0c2d6b;
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .search-bar {
+    flex-wrap: wrap;
+  }
+  
+  .flex-field {
+    flex: 1 1 calc(50% - 6px);
+  }
+  
+  .separator {
+    display: none;
+  }
+  
+  .search-button {
+    flex: 1 1 100%;
+    margin-top: 8px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .connected-hero-baguette {
+    padding: 20px 0;
+  }
+  
+  .search-bar {
+    flex-direction: column;
+    padding: 16px;
+    gap: 8px;
+  }
+  
+  .flex-field {
+    width: 100%;
+    padding: 14px;
+  }
+  
+  .separator {
+    display: none;
+  }
+  
+  .search-button {
+    width: 100%;
+    height: 52px;
+    margin-top: 8px;
+  }
+}

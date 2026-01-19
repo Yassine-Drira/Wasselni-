@@ -1,0 +1,38 @@
+<!-- Overlay (starts below navbar) -->
+<div class="sidebar-overlay" *ngIf="isOpen" (click)="close()"></div>
+
+<!-- Sidebar Panel -->
+<aside class="sidebar-panel" [class.open]="isOpen" (click)="$event.stopPropagation()">
+  <div class="sidebar-header">
+    <h2>Menu</h2>
+    <button type="button" class="close-btn" (click)="close()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ng-container *ngFor="let item of navItems">
+      <!-- Regular navigation items -->
+      <a *ngIf="item.route && !item.action"
+         [routerLink]="item.route"
+         routerLinkActive="active"
+         class="nav-item"
+         (click)="close()">
+        <i [class]="item.icon"></i>
+        <span class="nav-label">{{ item.label }}</span>
+        <span *ngIf="item.badge" class="badge">{{ item.badge }}</span>
+      </a>
+
+      <!-- Action items (like logout) -->
+      <button *ngIf="item.action"
+              type="button"
+              class="nav-item logout-btn"
+              (click)="handleNavItem(item)">
+        <i [class]="item.icon"></i>
+        <span class="nav-label">{{ item.label }}</span>
+        <span *ngIf="item.badge" class="badge">{{ item.badge }}</span>
+      </button>
+    </ng-container>
+  </nav>
+</aside>
+

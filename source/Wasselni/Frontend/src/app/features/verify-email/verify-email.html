@@ -1,0 +1,98 @@
+<div class="verify-page">
+  <!-- Animated background -->
+  <div class="background-slider">
+    <div 
+      *ngFor="let bg of backgroundImages; let i = index"
+      class="bg-slide"
+      [class.active]="i === currentBgIndex"
+      [style.background-image]="'url(' + bg + ')'"
+    ></div>
+  </div>
+  
+  <div class="overlay"></div>
+
+  <div class="verify-container">
+    <!-- Success Message -->
+    <div class="success-message" *ngIf="successMessage">
+      <i class="fas fa-check-circle"></i>
+      {{ successMessage }}
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="errorMessage">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Main Card -->
+    <div class="verify-card">
+      <!-- Icon -->
+      <div class="verify-icon">
+        <i class="fas fa-envelope-open-text"></i>
+      </div>
+
+      <!-- Header -->
+      <div class="verify-header">
+        <h2>Check Your Email</h2>
+        <p>We sent a verification code to</p>
+        <p class="email-display">{{ getMaskedEmail() }}</p>
+      </div>
+
+      <!-- Code Input -->
+      <form [formGroup]="verifyForm" (ngSubmit)="onVerify()" class="verify-form">
+        <div class="code-inputs">
+          <input
+            *ngFor="let input of codeInputs; let i = index"
+            [id]="'code-' + i"
+            type="text"
+            maxlength="1"
+            class="code-input"
+            [value]="codeInputs[i]"
+            (input)="onCodeInput(i, $event)"
+            (keydown)="onCodeKeyDown(i, $event)"
+            (paste)="i === 0 ? onCodePaste($event) : null"
+            [disabled]="isLoading"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <app-custom-button
+          text="Verify Email"
+          type="submit"
+          variant="primary"
+          [fullWidth]="true"
+          [loading]="isLoading"
+          [disabled]="!verifyForm.valid"
+        ></app-custom-button>
+      </form>
+
+      <!-- Resend Section -->
+      <div class="resend-section">
+        <p>Didn't receive the code?</p>
+        <button 
+          class="resend-button" 
+          (click)="onResendCode()"
+          [disabled]="!canResend || isResending"
+        >
+          <i class="fas fa-redo" [class.spinning]="isResending"></i>
+          <span *ngIf="canResend && !isResending">Resend Code</span>
+          <span *ngIf="isResending">Sending...</span>
+          <span *ngIf="!canResend && !isResending">Resend in {{ resendCountdown }}s</span>
+        </button>
+      </div>
+
+      <!-- Back to Register -->
+      <div class="back-link">
+        <a [routerLink]="['/register']">
+          <i class="fas fa-arrow-left"></i> Back to Registration
+        </a>
+      </div>
+    </div>
+
+    <!-- Help Text -->
+    <p class="help-text">
+      <i class="fas fa-info-circle"></i>
+      Check your spam folder if you don't see the email
+    </p>
+  </div>
+</div>

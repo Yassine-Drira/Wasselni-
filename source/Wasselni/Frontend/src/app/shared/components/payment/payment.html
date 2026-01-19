@@ -1,0 +1,43 @@
+<div class="container">
+  <!-- Order Summary -->
+  <div class="column summary-column">
+    <div class="summary-container">
+      <h2>Ride Summary</h2>
+      <p>From: Tunis</p>
+      <p>To: Sfax</p>
+      <p>Car Type: Peugeot</p>
+      <p>Total: 80 Dinars</p>
+    </div>
+  </div>
+
+  <!-- Payment Form -->
+  <div class="column payment-column">
+    <div class="payment-container">
+      <h2>Payment</h2>
+      <form [formGroup]="paymentForm" (ngSubmit)="processPayment()">
+
+        <label>Card Holder Name</label>
+        <input type="text" formControlName="cardHolder">
+
+        <label>Card Number</label>
+        <input type="text" formControlName="cardNumber" maxlength="16">
+
+        <label>Expiration Date</label>
+        <input type="month"  formControlName="expirationDate">
+
+        <!-- Payment Method Radio Buttons -->
+        <label>Payment Method</label>
+        <div class="payment-methods">
+          <input  id="d17" type="radio" name="radio_payment" formControlName="paymentMethod" value="D17">
+          <label for="d17" class="radio-label">  D17 </label>
+          
+          <input id="Flouci" type="radio" name="radio_payment" formControlName="paymentMethod" value="Flouci">
+          <label for="Flouci" class="radio-label">Flouci</label>
+          
+        </div>
+
+        <button type="submit" [disabled]="paymentForm.invalid">Confirmer</button>
+      </form>
+    </div>
+  </div>
+</div>

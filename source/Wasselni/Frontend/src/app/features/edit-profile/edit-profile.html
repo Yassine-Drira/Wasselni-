@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+
+<div class="profile-container">
+  <h1>My Profile</h1>
+  <p class="subtitle">Manage your account and preferences</p>
+
+  <!-- Loading Spinner -->
+  @if (isLoading) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading your profile...</p>
+    </div>
+  }
+
+  <!-- Tab Navigation (hide while loading) -->
+  @if (!isLoading) {
+    <div class="tab-navigation">
+      <button
+        *ngFor="let tab of ['Profile', 'Personality']"
+        [class.active]="activeTab === tab.toLowerCase()"
+        (click)="setActiveTab(tab.toLowerCase())"
+        class="tab-button"
+      >
+        {{ tab }}
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <app-profile-tab
+        *ngIf="activeTab === 'profile'"
+        [userProfile]="userProfile"
+        [userStats]="userStats"
+        (profileSaved)="onProfileSaved($event)"
+      ></app-profile-tab>
+
+      <app-personality-tab
+        *ngIf="activeTab === 'personality'"
+        [userPersonality]="userPersonality"
+        (personalitySaved)="onPersonalitySaved($event)"
+      ></app-personality-tab>
+    </div>
+  }
+</div>

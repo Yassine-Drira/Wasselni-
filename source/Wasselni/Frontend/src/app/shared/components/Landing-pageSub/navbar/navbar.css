@@ -1,0 +1,33 @@
+.nav-link { 
+  color:#475569; 
+  font-weight:600; 
+  position:relative; 
+  padding:.2rem .2rem; 
+}
+.nav-link::after {
+  content:"";
+  position:absolute; 
+  left:0; 
+  bottom:-6px; 
+  height:2px; 
+  width:100%;
+  background:rgba(2,132,199,.25); 
+  transform:scaleX(0); 
+  transform-origin:left; 
+  transition:transform .18s;
+}
+.nav-link:hover::after { 
+  transform:scaleX(1); 
+}
+
+/* Avatar styles */
+.avatar-btn img {
+  border-radius: 9999px; /* cercle parfait */
+}
+
+.avatar-btn svg {
+  transition: transform 0.3s ease-in-out;
+}
+#contact {
+  scroll-margin-top: 80px;
+}

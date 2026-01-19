@@ -1,0 +1,109 @@
+.animate-car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75px;
+
+  /* Flat, single-lane path matches the SVG road so the car stays aligned */
+  offset-path: path("M120 225 1080 200");
+  offset-rotate: auto;
+
+  animation: car-move 14s linear infinite;
+  offset-distance: 0%;
+
+  transform: translate(-55%, -90%);
+  will-change: offset-distance, transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+@keyframes car-move {
+  0%   { offset-distance: 0%; }
+  /* Reach step 2 area (~45% of the path) */
+  35%  { offset-distance: 45%; }
+  /* Pause on step 2 for ~2 seconds (14% of 14s) */
+  49%  { offset-distance: 45%; }
+  100% { offset-distance: 100%; }
+}
+
+/* Responsive tweaks for the car size/offset on smaller screens */
+@media (max-width: 1024px) {
+  .animate-car {
+    width: 60px;
+    transform: translate(-55%, -85%);
+  }
+}
+
+@media (max-width: 640px) {
+  .animate-car {
+    width: 50px;
+    transform: translate(-55%, -80%);
+  }
+}
+
+
+    
+
+.step-card {
+  position: absolute;
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  padding: 1rem;
+  text-align: center;
+  width: 200px;
+  z-index: 12; /* ensure cards are above SVG road and car */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover commun pour Step 1 & 3 */
+.step-card:not(.step-2):hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+}
+
+/* Hover spécial pour Step 2 */
+.step-2:hover {
+  transform: translateX(-50%) scale(1.05); /* garder le centrage + zoom */
+  box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+}
+
+.step-img {
+  width: 100%;
+  height: 120px;       /* dimension uniforme */
+  object-fit: cover;   /* garde le ratio de l’image */
+  border-radius: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: #1c2533; /* Slate-800 -> updated for readability */
+}
+
+.step-text {
+  font-size: 0.875rem;
+  color: #56677A; /* Slate-500 -> updated for readability */
+}
+
+/* Make SVG path not capture pointer events so cards receive hover */
+#how-it-works svg { pointer-events: none; }
+
+/* Slightly elevate the middle card */
+.step-card.step-2 { z-index: 13; }
+
+/* Mobile step cards - constrain width except Step 2 */
+@media (max-width: 1024px) {
+  .step-card-mobile:not(.w-full) {
+    max-width: 100%;
+  }
+  
+  /* Step 2 on mobile - full width */
+  .step-card-mobile.w-full {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}

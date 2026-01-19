@@ -1,0 +1,328 @@
+<app-navbar></app-navbar>
+
+<!-- Premium Page Wrapper -->
+<div class="page-wrapper">
+
+  <!-- Elegant Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="page-title">
+        <svg class="title-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Create a Carpool Offer
+      </h1>
+      <p class="page-subtitle">Publish your trip in a few clicks and share costs</p>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="content-container">
+    <form class="ride-form" (ngSubmit)="onSubmit()">
+
+      <!-- Form Section -->
+      <div class="form-column">
+        
+        <!-- Trip Information Card -->
+        <div class="form-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+              Trip information
+            </h3>
+          </div>
+          <div class="card-body">
+            <div class="input-group">
+              <label>Departure point</label>
+              <div class="search-input-wrapper">
+                <input 
+                  type="text" 
+                  [(ngModel)]="departure" 
+                  name="departure" 
+                  placeholder="e.g., Tunis" 
+                  (input)="onDepartureSearch($event)"
+                  (focus)="showDepartureSuggestions = true"
+                  autocomplete="off"
+                  required>
+                <div class="search-suggestions" *ngIf="showDepartureSuggestions && departureSuggestions.length > 0">
+                  <div 
+                    class="suggestion-item" 
+                    *ngFor="let suggestion of departureSuggestions"
+                    (click)="selectDeparture(suggestion)">
+                    <svg class="suggestion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <div class="suggestion-text">
+                      <div class="suggestion-name">{{ suggestion.display_name.split(',')[0] }}</div>
+                      <div class="suggestion-details">{{ suggestion.display_name }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Destination</label>
+              <div class="search-input-wrapper">
+                <input 
+                  type="text" 
+                  [(ngModel)]="destination" 
+                  name="destination" 
+                  placeholder="e.g., Sousse" 
+                  (input)="onDestinationSearch($event)"
+                  (focus)="showDestinationSuggestions = true"
+                  autocomplete="off"
+                  required>
+                <div class="search-suggestions" *ngIf="showDestinationSuggestions && destinationSuggestions.length > 0">
+                  <div 
+                    class="suggestion-item" 
+                    *ngFor="let suggestion of destinationSuggestions"
+                    (click)="selectDestination(suggestion)">
+                    <svg class="suggestion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <div class="suggestion-text">
+                      <div class="suggestion-name">{{ suggestion.display_name.split(',')[0] }}</div>
+                      <div class="suggestion-details">{{ suggestion.display_name }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label>Departure date</label>
+                <input type="date" [(ngModel)]="date" name="date" required>
+              </div>
+              <div class="input-group">
+                <label>Departure time</label>
+                <input type="time" [(ngModel)]="time" name="time" required>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label>Available seats</label>
+                <input type="number" [(ngModel)]="seats" name="seats" min="1" required>
+              </div>
+              <div class="input-group">
+                <label>Price per seat (TND)</label>
+                <input type="number" [(ngModel)]="price" name="price" min="0" required>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label>Distance (km)</label>
+                <input type="number" [(ngModel)]="distance" name="distance" placeholder="Ex: 140" min="0">
+              </div>
+              <div class="input-group">
+                <label>Payment method</label>
+                <select [(ngModel)]="payment" name="payment">
+                  <option value="cash">Cash</option>
+                  <option value="card">Bank card</option>
+                  <option value="mobile">Mobile Money</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Description (optional)</label>
+              <textarea [(ngModel)]="description" name="description" rows="3" placeholder="Add details about your trip..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences Card -->
+        <div class="form-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Preferences and options
+            </h3>
+          </div>
+          <div class="card-body">
+            <div class="preferences-grid">
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.animals" name="animals">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <span class="preference-label">Pets allowed</span>
+                </span>
+              </label>
+              
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.luggage" name="luggage">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                  </svg>
+                  <span class="preference-label">Large luggage</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.smoker" name="smoker">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                  </svg>
+                  <span class="preference-label">Smoking allowed</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.ac" name="ac">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                  </svg>
+                  <span class="preference-label">Air conditioning</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.music" name="music">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                  </svg>
+                  <span class="preference-label">Music allowed</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.stops" name="stops">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <span class="preference-label">Stops allowed</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.disabled" name="disabled">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                  <span class="preference-label">Accessible</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.plugs" name="plugs">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                  <span class="preference-label">Power outlets</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.recliningSeats" name="recliningSeats">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                  <span class="preference-label">Reclining seats</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.max2" name="max2">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                  </svg>
+                  <span class="preference-label">Max. 2 in the back</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.instantBooking" name="instantBooking">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                  <span class="preference-label">Instant booking</span>
+                </span>
+              </label>
+
+              <label class="preference-item">
+                <input type="checkbox" [(ngModel)]="filters.femmes" name="womenOnly">
+                <span class="preference-content">
+                  <svg class="preference-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                  <span class="preference-label">Women only</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">
+          <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Publish the offer
+        </button>
+      </div>
+
+      <!-- Map Section -->
+      <div class="map-column">
+        <div class="map-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+              Route map
+            </h3>
+          </div>
+          <div class="card-body">
+            <div id="map" class="map-container"></div>
+            <div class="map-controls">
+              <button type="button" class="map-btn" (click)="selectType('departure')" [class.active]="selectedType==='departure'">
+                <svg class="map-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                  Departure point
+              </button>
+              <button type="button" class="map-btn" (click)="selectType('destination')" [class.active]="selectedType==='destination'">
+                <svg class="map-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Destination
+              </button>
+            </div>
+            <p class="map-hint">
+              <svg class="hint-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+                Click on the map to set your points
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </form>
+     <app-chatbot-button></app-chatbot-button>
+  </div>
+
+</div>

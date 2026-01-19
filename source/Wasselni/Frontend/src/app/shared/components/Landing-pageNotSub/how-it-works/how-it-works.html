@@ -1,0 +1,79 @@
+<section class="py-40 landscape:py-30 sm:py-24 md:py-32 bg-gradient-to-b from-white to-[#f4f8ff]" id="how-it-works">
+  <h2 class="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mb-12 landscape:mb-8 sm:mb-16 md:mb-20 tracking-tight drop-shadow-lg">
+    How It Works
+  </h2>
+
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- Desktop Only: Road Glow -->
+    <div class="hidden lg:flex absolute inset-0 justify-center">
+      <div class="w-[95%] sm:w-[90%] h-[150px] sm:h-[200px] blur-3xl bg-blue-200 opacity-40 rounded-full"></div>
+    </div>
+
+    <!-- Road Path (now visible on all breakpoints) -->
+<!-- CRITICAL: SVG must be BEFORE the car in DOM -->
+<div class="relative max-w-6xl mx-auto px-4 sm:px-6 h-64 sm:h-72 md:h-80">
+
+  <!-- Road SVG - exact match for car path -->
+  <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1200 400" fill="none" style="z-index: 1;">
+    <path d="M120 200 L 1080 200"
+      stroke="#a9b8c7" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 16" />
+  </svg>
+
+  <!-- Car - rides ON the SVG road-->
+  <img src="assets/icons/car.png"
+    class="absolute animate-car select-none pointer-events-none"
+    style="width: 75px; z-index:  2;"
+    alt="car" />
+
+</div>
+  <!-- Desktop Step Cards -->
+    <div class="hidden lg:block">
+      <!-- Step 1 -->
+      <div class="step-card absolute top-[0px] left-[60px] scroll-fade">
+        <img src="assets/steps/step1.jpg" class="step-img" />
+        <h3 class="step-title">Create Account</h3>
+        <p class="step-text">Register quickly with phone or email.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card step-2 absolute top-[180px] left-[55%] -translate-x-1/2 scroll-fade w-[280px] sm:w-[320px] lg:w-[380px]">
+        <img src="assets/steps/step2.jpg" class="step-img" />
+        <h3 class="step-title">Find or Offer a Ride</h3>
+        <p class="step-text">Choose or publish a ride matching your route.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card absolute top-[0px] right-[60px] scroll-fade">
+        <img src="assets/steps/step4.jpg" class="step-img" />
+        <h3 class="step-title">Travel & Rate</h3>
+        <p class="step-text">Enjoy the trip & build trust in the community.</p>
+      </div>
+    </div>
+
+    <!-- Mobile, Landscape & Tablet Step Cards -->
+    <div class="lg:hidden flex flex-col gap-6 landscape:gap-4 landscape:px-2">
+      <!-- Step 1 -->
+      <div class="step-card-mobile bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-shadow duration-300 scroll-fade">
+        <img src="assets/steps/step1.jpg" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4" />
+        <h3 class="text-lg sm:text-xl font-semibold text-slate-900 mb-2">Create Account</h3>
+        <p class="text-sm text-slate-600">Register quickly with phone or email.</p>
+      </div>
+
+      <!-- Step 2 - Centered Full Width -->
+      <div class="step-card-mobile bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-shadow duration-300 scroll-fade w-full">
+        <img src="assets/steps/step2.jpg" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4" />
+        <h3 class="text-lg sm:text-xl font-semibold text-slate-900 mb-2">Find or Offer a Ride</h3>
+        <p class="text-sm text-slate-600">Choose or publish a ride matching your route.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card-mobile bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-shadow duration-300 scroll-fade">
+        <img src="assets/steps/step4.jpg" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4" />
+        <h3 class="text-lg sm:text-xl font-semibold text-slate-900 mb-2">Travel & Rate</h3>
+        <p class="text-sm text-slate-600">Enjoy the trip & build trust in the community.</p>
+      </div>
+    </div>
+
+
+  </div>
+</section>

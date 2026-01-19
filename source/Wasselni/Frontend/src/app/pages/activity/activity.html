@@ -1,0 +1,215 @@
+<app-navbar></app-navbar>
+<div class="page-wrapper">
+  <div class="hero-section">
+    <div class="hero-content">
+      <p class="eyebrow">Activity</p>
+      <h1 class="page-title">Booking Activity</h1>
+      <p class="page-subtitle">Track requests awaiting your decision and confirmed rides</p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Pending</span>
+          <span class="stat-value">{{ pendingRequests.length }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Confirmed</span>
+          <span class="stat-value">{{ confirmedBookings.length }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-container">
+    <!-- LOADING STATE -->
+    @if (isLoading || ridesLoading) {
+      <div class="state-card">
+        <p class="state-text">Loading your requests...</p>
+      </div>
+    }
+
+    <!-- EMPTY STATE -->
+    @if (isEmpty && !isLoading && !ridesLoading) {
+      <div class="state-card empty-card">
+        <div class="empty-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M22 7l-10 7L2 7"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title">No Pending Requests</h2>
+        <p class="empty-text">You don't have any booking requests at the moment.</p>
+        <button 
+          (click)="router.navigate(['/find-ride'])"
+          class="primary-btn">
+          Browse Rides
+        </button>
+      </div>
+    }
+
+    <!-- MAIN CONTENT -->
+    @if (!isEmpty && !isLoading) {
+      <div class="section-grid">
+
+        <!-- Driver Rides -->
+        @if (driverRides.length > 0) {
+          <div class="panel">
+            <div class="panel-header confirmed-header">
+              <div>
+                <p class="panel-eyebrow">My Rides</p>
+                <h2 class="panel-title">Created Rides ({{ driverRides.length }})</h2>
+                <p class="panel-subtitle">Manage your rides: edit or cancel</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              @for (ride of driverRides; track ride.id) {
+                <div class="request-card">
+                  <div class="request-top">
+                    <div>
+                      <p class="user-name">{{ ride.depart }} → {{ ride.arrivee }}</p>
+                      <p class="user-contact">{{ formatDate(ride.date_depart) }} at {{ formatTime(ride.time_depart) }}</p>
+                      <p class="user-meta">Seats: {{ ride.places_available }}/{{ ride.places_total }} | Price: {{ ride.price_per_passenger }} TND</p>
+                    </div>
+                    <span class="status-badge confirmed-badge">{{ ride.status }}</span>
+                  </div>
+                  <div class="actions">
+                    <button class="ghost-btn" (click)="viewRideDetails(ride.id)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      View
+                    </button>
+                    <button class="secondary-btn" (click)="quickEditRide(ride)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                      Edit
+                    </button>
+                    <button class="danger-btn" (click)="cancelRide(ride)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                      </svg>
+                      Cancel Ride
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Pending Requests -->
+        @if (pendingRequests.length > 0) {
+          <div class="panel">
+            <div class="panel-header pending-header">
+              <div>
+                <p class="panel-eyebrow">Pending</p>
+                <h2 class="panel-title">Booking Requests ({{ pendingRequests.length }})</h2>
+                <p class="panel-subtitle">These requests await your approval</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              @for (request of pendingRequests; track request.id) {
+                <div class="request-card">
+                  <div class="request-top">
+                    <div class="request-user">
+                      <div class="avatar">
+                        @if (request.passenger_photo) {
+                          <img [src]="request.passenger_photo" alt="Passenger">
+                        } @else {
+                          <div class="avatar-fallback">{{ request.passenger_name.charAt(0).toUpperCase() }}</div>
+                        }
+                      </div>
+                      <div>
+                        <p class="user-name">{{ request.passenger_name }}</p>
+                        <p class="user-contact">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                          </svg>
+                          {{ request.passenger_phone }}
+                        </p>
+                        <p class="user-meta">{{ getTimeDifference(request.created_at) }}</p>
+                      </div>
+                    </div>
+                    <span class="status-badge pending-badge">{{ request.status }}</span>
+                  </div>
+
+                  <div class="ride-meta">
+                    <div>
+                      <p class="meta-label">Date</p>
+                      <p class="meta-value">{{ formatDate(request.date_depart) }}</p>
+                    </div>
+                    <div>
+                      <p class="meta-label">Time</p>
+                      <p class="meta-value">{{ formatTime(request.time_depart) }}</p>
+                    </div>
+                    <div>
+                      <p class="meta-label">Seats</p>
+                      <p class="meta-value">{{ request.seats }} seat{{ request.seats > 1 ? 's' : '' }}</p>
+                    </div>
+                    <div>
+                      <p class="meta-label">Route</p>
+                      <p class="meta-value">{{ request.depart }} → {{ request.arrivee }}</p>
+                    </div>
+                  </div>
+
+                  <div class="actions">
+                    <button class="ghost-btn" (click)="viewRideDetails(request.publication_id)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      View Ride
+                    </button>
+                    <button class="danger-btn" (click)="rejectBooking(request)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                      Decline
+                    </button>
+                    <button class="success-btn" (click)="acceptBooking(request)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      Accept
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Confirmed Bookings -->
+        @if (confirmedBookings.length > 0) {
+          <div class="panel">
+            <div class="panel-header confirmed-header">
+              <div>
+                <p class="panel-eyebrow">Confirmed</p>
+                <h2 class="panel-title">Confirmed Bookings ({{ confirmedBookings.length }})</h2>
+                <p class="panel-subtitle">These rides are ready to go</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              @for (booking of confirmedBookings; track booking.id) {
+                <div class="request-card compact">
+                  <div>
+                    <p class="user-name">{{ booking.passenger_name }}</p>
+                    <p class="user-contact">{{ formatDate(booking.date_depart) }} at {{ formatTime(booking.time_depart) }}</p>
+                  </div>
+                  <div class="actions">
+                    <button class="ghost-btn" (click)="viewRideDetails(booking.publication_id)">View Details</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+<app-footer></app-footer>
